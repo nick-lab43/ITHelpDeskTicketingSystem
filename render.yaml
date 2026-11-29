@@ -1,0 +1,38 @@
+databases:
+  - name: helpdesk-db
+    databaseName: helpdesk
+    user: helpdesk_user
+    plan: basic-256mb
+
+services:
+  - type: web
+    name: it-helpdesk-api
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_URL
+        fromDatabase:
+          name: helpdesk-db
+          property: connectionString
+      - key: DB_USERNAME
+        fromDatabase:
+          name: helpdesk-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: helpdesk-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_FIRST_NAME
+        value: System
+      - key: ADMIN_LAST_NAME
+        value: Admin
