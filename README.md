@@ -44,6 +44,9 @@ API runs at http://localhost:8080. Swagger UI: http://localhost:8080/swagger-ui.
 mvn test
 ```
 
+### Bootstrap an administrator
+The application can create the initial administrator on startup when both `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set. The password must be at least 12 characters. Optional `ADMIN_FIRST_NAME` and `ADMIN_LAST_NAME` variables control the name. Bootstrap skips creation if that email already exists. Do not use the development credentials in production.
+
 ## Configuration
 Environment variables:
 - `DB_URL` (default: jdbc:postgresql://localhost:5432/helpdesk)
@@ -51,6 +54,10 @@ Environment variables:
 - `DB_PASSWORD`
 - `JWT_SECRET` (replace the development fallback before deployment)
 - `JWT_EXPIRATION_MS`
+- `ADMIN_EMAIL` (optional bootstrap)
+- `ADMIN_PASSWORD` (optional bootstrap; minimum 12 characters)
+- `ADMIN_FIRST_NAME` (optional; default Admin)
+- `ADMIN_LAST_NAME` (optional; default System)
 
 ## API examples
 Optional ticket filters:
@@ -71,9 +78,9 @@ Dashboard: `GET /api/tickets/dashboard`
 - [x] Ticket assignment and workflow
 - [x] Comments and history
 - [x] Dashboard and filtering
-- [ ] Automated tests and verification
+- [x] Automated test suite added and CI workflow configured (verification pending)
 - [ ] Deployment
 - [ ] Portfolio polish
 
 ## Verification status
-The implementation has not yet been confirmed through a local build, automated test run or live deployment.
+Automated CI has been configured. Build and test results are tracked through GitHub Actions. Deployment and live API verification remain outstanding.
