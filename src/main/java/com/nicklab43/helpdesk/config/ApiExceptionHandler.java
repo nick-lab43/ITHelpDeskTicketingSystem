@@ -5,11 +5,18 @@ import com.nicklab43.helpdesk.ticket.TicketNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.AccessDeniedException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
+    @ExceptionHandler(AccessDeniedException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    Map<String,String> forbidden(AccessDeniedException ex) {
+        return Map.of("error", ex.getMessage());
+    }
+
     @ExceptionHandler(TicketNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     Map<String,String> ticketNotFound(TicketNotFoundException ex) { return Map.of("error", ex.getMessage()); }
