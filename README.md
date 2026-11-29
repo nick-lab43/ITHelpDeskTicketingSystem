@@ -1,25 +1,26 @@
 # IT Help Desk Ticketing System
 
-A Java-based REST API for managing IT support requests, ticket assignment, progress, communication, and reporting.
+A REST API built with Java and Spring Boot for managing IT support requests, ticket assignment, communication, workflow tracking and reporting.
 
 ## Tech stack
 - Java 21
 - Spring Boot
 - Spring Data JPA / Hibernate
 - PostgreSQL
-- Spring Security (planned authentication and authorization implementation)
+- Spring Security and JWT
 - Maven
 - OpenAPI / Swagger
 - JUnit 5
 
-## Planned functionality
-- User accounts and role-based access (requester, technician, administrator)
-- Ticket creation, assignment, priority, status and resolution
+## Implemented functionality
+- User registration and login with JWT
+- Role-based access (requester, technician, administrator)
+- Ticket creation, viewing, updating and deletion (admin deletion)
+- Ticket assignment and status workflow
+- Priority management
 - Ticket comments and activity history
-- Ticket search and filtering
-- Dashboard metrics
-- Authentication with JWT
-- Automated tests
+- Ticket search/filter by status, priority, assignee, unassigned state, and text
+- Dashboard statistics scoped to the user's access
 
 ## Run locally
 
@@ -36,7 +37,7 @@ docker compose up -d
 mvn spring-boot:run
 ```
 
-API runs at http://localhost:8080. Swagger UI will be available at http://localhost:8080/swagger-ui.html.
+API runs at http://localhost:8080. Swagger UI: http://localhost:8080/swagger-ui.html.
 
 ### Run tests
 ```bash
@@ -44,19 +45,35 @@ mvn test
 ```
 
 ## Configuration
-Environment variables can override database settings:
-- `DB_URL`
+Environment variables:
+- `DB_URL` (default: jdbc:postgresql://localhost:5432/helpdesk)
 - `DB_USERNAME`
 - `DB_PASSWORD`
+- `JWT_SECRET` (replace the development fallback before deployment)
+- `JWT_EXPIRATION_MS`
+
+## API examples
+Optional ticket filters:
+- `GET /api/tickets?status=OPEN`
+- `GET /api/tickets?priority=CRITICAL`
+- `GET /api/tickets?assigneeId=2`
+- `GET /api/tickets?unassigned=true`
+- `GET /api/tickets?q=printer`
+
+Dashboard: `GET /api/tickets/dashboard`
 
 ## Development roadmap
-1. Foundation and project setup
-2. Database entities and design
-3. User management
-4. Authentication and security
-5. Ticket CRUD
-6. Ticket assignment and workflow
-7. Comments and history
-8. Dashboard and filtering
-9. Tests and documentation
-10. Deployment
+- [x] Foundation and project setup
+- [x] Database entities and design
+- [x] User management
+- [x] Authentication and security
+- [x] Ticket CRUD
+- [x] Ticket assignment and workflow
+- [x] Comments and history
+- [x] Dashboard and filtering
+- [ ] Automated tests and verification
+- [ ] Deployment
+- [ ] Portfolio polish
+
+## Verification status
+The implementation has not yet been confirmed through a local build, automated test run or live deployment.
