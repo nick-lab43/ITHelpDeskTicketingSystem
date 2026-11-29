@@ -58,6 +58,7 @@ class TicketServiceTest {
 
     @Test
     void requesterCannotReadAnotherUsersTicket() {
+        when(tickets.findById(1L)).thenReturn(Optional.of(ticket));
         assertThrows(AccessDeniedException.class, () -> service.get(1L, "other@example.com", Role.REQUESTER));
     }
 
