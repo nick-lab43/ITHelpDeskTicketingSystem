@@ -1,0 +1,32 @@
+package com.nicklab43.helpdesk.config;
+
+import com.nicklab43.helpdesk.user.UserNotFoundException;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.*;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+@RestControllerAdvice
+public class ApiExceptionHandler {
+    @ExceptionHandler(UserNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    Map<String,String> notFound(RuntimeException ex) {
+        return Map.of("error", ex.getMessage());
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    Map<String,String> conflict(IllegalArgumentException ex) {
+        return Map.of("error", ex.getMessage());
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    Map<String,Object> validation(MethodArgumentNotValidException ex) {
+        Map<String,String> errors = new LinkedHashMap<>();
+        ex.getBindingResult().getFieldErrors().forEach(e ->
+            errors.putIfAbsent(e.getField(), e.getDefaultMessage()));
+        return Map.of("error", "Validation failed", "fields", errors);
+    }
+}
