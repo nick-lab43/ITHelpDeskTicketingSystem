@@ -82,5 +82,11 @@ Dashboard: `GET /api/tickets/dashboard`
 - [ ] Deployment
 - [ ] Portfolio polish
 
+## Deployment preparation
+- Docker image build configuration is included.
+- Render Blueprint (`render.yaml`) provisions a PostgreSQL database and API service.
+- Production profile uses Flyway migrations and Hibernate schema validation.
+- Health endpoint: `/api/health`.
+
 ## Verification status
-Automated CI has been configured. Build and test results are tracked through GitHub Actions. Deployment and live API verification remain outstanding.
+The local build and manual API workflows have been verified by the project owner. Production deployment configuration has been added but must be validated with a fresh build and deployment. GitHub Actions verification is still pending.
