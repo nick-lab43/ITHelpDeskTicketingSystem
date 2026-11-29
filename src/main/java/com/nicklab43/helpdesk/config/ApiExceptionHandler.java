@@ -1,6 +1,7 @@
 package com.nicklab43.helpdesk.config;
 
 import com.nicklab43.helpdesk.user.UserNotFoundException;
+import com.nicklab43.helpdesk.ticket.TicketNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
@@ -9,6 +10,10 @@ import java.util.Map;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
+    @ExceptionHandler(TicketNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    Map<String,String> ticketNotFound(TicketNotFoundException ex) { return Map.of("error", ex.getMessage()); }
+
     @ExceptionHandler(UserNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     Map<String,String> notFound(RuntimeException ex) {
