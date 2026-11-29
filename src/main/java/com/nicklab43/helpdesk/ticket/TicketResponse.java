@@ -1,0 +1,3 @@
+package com.nicklab43.helpdesk.ticket;
+import java.time.LocalDateTime;
+public record TicketResponse(Long id,String title,String description,TicketStatus status,TicketPriority priority,Long requesterId,String requesterEmail,Long assigneeId,String assigneeEmail,LocalDateTime createdAt,LocalDateTime updatedAt,LocalDateTime resolvedAt){static TicketResponse from(Ticket t){return new TicketResponse(t.getId(),t.getTitle(),t.getDescription(),t.getStatus(),t.getPriority(),t.getRequester().getId(),t.getRequester().getEmail(),t.getAssignee()==null?null:t.getAssignee().getId(),t.getAssignee()==null?null:t.getAssignee().getEmail(),t.getCreatedAt(),t.getUpdatedAt(),t.getResolvedAt());}}
