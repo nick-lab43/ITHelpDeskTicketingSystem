@@ -22,3 +22,8 @@ server:
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-change-this-secret-to-a-long-256-bit-key-value}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
