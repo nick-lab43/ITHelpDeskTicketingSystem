@@ -24,3 +24,9 @@ services:
         value: System
       - key: ADMIN_LAST_NAME
         value: Admin
+
+  - type: static
+    name: it-helpdesk-ui
+    plan: free
+    buildCommand: ""
+    staticPublishPath: ./frontend
