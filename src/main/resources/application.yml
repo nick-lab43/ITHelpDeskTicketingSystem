@@ -1,6 +1,8 @@
 spring:
   application:
     name: it-help-desk
+  flyway:
+    enabled: false
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/helpdesk}
     username: ${DB_USERNAME:helpdesk_user}
