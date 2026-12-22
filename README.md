@@ -89,4 +89,4 @@ Dashboard: `GET /api/tickets/dashboard`
 - Health endpoint: `/api/health`.
 
 ## Verification status
-The local build and manual API workflows have been verified by the project owner. Production deployment configuration has been added but must be validated with a fresh build and deployment. GitHub Actions verification is still pending.
+The local build and manual API workflows have been verified by the project owner. Production deployment configuration has been added but must be validated with a fresh build and deployment.
